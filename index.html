@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#274b73">
+  <meta name="description" content="Spriha's portfolio, disguised as a tiny playful desktop.">
+  <title>Spriha</title>
+  <link rel="icon" href="assets/logo-starburst.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>html,body{background-color:#274b73;background-image:repeating-linear-gradient(90deg,#274b73 0 16px,#8eabc4 16px 32px)}</style>
+</head>
+<body>
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="grain-filter" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"/>
+  </svg>
+
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <img class="welcome-star s1" src="assets/logo-starburst.svg" alt="" width="72" height="72">
+      <img class="welcome-star s2" src="assets/logo-starburst.svg" alt="" width="46" height="46">
+      <div class="welcome-inner">
+        <h1 id="welcome-title">
+          <span class="w" style="--i:0">hey,</span>
+          <span class="w" style="--i:1">welcome</span>
+          <span class="w" style="--i:2">to</span>
+          <span class="w hi" style="--i:3">Spriha's</span>
+          <span class="w" style="--i:4">system</span>
+        </h1>
+        <p class="welcome-hint">Click anywhere, or press Enter</p>
+      </div>
+      <noscript><p class="noscript">JavaScript needs to be on for the desktop to boot.</p></noscript>
+    </section>
+
+    <div class="desk" id="desk">
+      <div class="macbook">
+        <div class="lid">
+          <div class="bezel">
+            <span class="cam" aria-hidden="true"></span>
+            <div id="screen" class="screen"></div>
+          </div>
+        </div>
+        <div class="base" aria-hidden="true"><span class="lip"></span></div>
+      </div>
+    </div>
+
+    <div id="phone" class="phone" data-kind="login">
+      <div id="phone-root"></div>
+      <div id="sheet" class="sheet" hidden></div>
+    </div>
+  </main>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
